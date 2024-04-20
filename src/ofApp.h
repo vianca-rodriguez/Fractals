@@ -2,14 +2,24 @@
 
 #include <cmath>
 
+#include "SnowFlake.h"
 #include "ofMain.h"
 
 class ofApp : public ofBaseApp {
   private:
     char mode = '1';
     float angle = 0;
+    float circleLevel = 3;
+    float treeLevel = 10;
+    float triLevel = 7;
+    float fernLevel = 10;
+    float fractalLevel = 3;
+    bool d = false;
 
   public:
+
+    SnowFlake snow = SnowFlake();
+
     void setup();
     void update();
     void draw();

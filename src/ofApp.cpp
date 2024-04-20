@@ -1,5 +1,4 @@
 #include "ofApp.h"
-#include "SnowFlake.h"
 #include "Fractal3D.h"
 
 //--------------------------------------------------------------
@@ -17,38 +16,53 @@ void ofApp::update() {
 //--------------------------------------------------------------
 void ofApp::draw() {
     ofBackgroundGradient(ofColor(65), ofColor(0), OF_GRADIENT_BAR);
+    dataText.drawString("Press Right Arrow to level up the Recursion",1050,40);
+    dataText.drawString("Press Left Arrow to level down the Recursion",1050,80);
 
-    text.drawString("(Insert Fractal Name Here)",25,60);
+    if(d){
+        dataText.drawString("1. Circle Level: " + to_string(circleLevel),25,200);
+        dataText.drawString("2. Tree Level: " + to_string(treeLevel),25,240);
+        dataText.drawString("3. Triangle Level: " + to_string(triLevel),25,280);
+        dataText.drawString("4. Barnsley Level: " + to_string(fernLevel),25,320);
+        dataText.drawString("5. Snowflake Level: " + to_string(snow.snowlevel),25,360);
+        dataText.drawString("6. 3D Fractal Level: " + to_string(fractalLevel),25,400);
+    }
 
     ofNoFill();
     switch (mode) {
     case '1': {
         // Circle
+        text.drawString("Circle Fractal",25,60);
         float r = 0.31 * ofGetHeight();
         angle += 0.01;
-        drawMode1(ofGetWidth() / 2, ofGetHeight() / 2, r, 3);
+        drawMode1(ofGetWidth() / 2, ofGetHeight() / 2, r, circleLevel);
     } break;
     case '2': {
         // Tree
+        text.drawString("Tree Fractal",25,60);
         float length = 0.31 * ofGetHeight();
-        drawMode2(ofGetWidth() / 2, ofGetHeight() - 20, 10, length, 1.5 * PI);
+        drawMode2(ofGetWidth() / 2, ofGetHeight() - 20, treeLevel, length, 1.5 * PI);
     } break;
     case '3': {
         // Sierpinski Triangle
+        text.drawString("Sierpinski Triangle",25,60);
         float size = 0.88 * ofGetHeight();
-        drawMode3((ofGetWidth() - size) / 2, ofGetHeight() / 2 - 0.4 * size, size, 7);
+        drawMode3((ofGetWidth() - size) / 2, ofGetHeight() / 2 - 0.4 * size, size, triLevel);
     } break;
     case '4': {
         // Barnsley Fern
-        drawMode4(0, 0, 10 * 1000);
+        text.drawString("Barnsley Fern",25,60);
+        drawMode4(0, 0, fernLevel * 1000);
     }    break;
     case '5': {
         // Koch SnowFlake
-        SnowFlake().draw();
+        text.drawString("Koch SnowFlake",25,60);
+        snow.draw();
     }   break;
     case '6': {
         //3d Fractal
-        Fractal3D(&cam).draw(map<string, float> {{"n", 3}, {"scale", 100}});
+        text.drawString("3d Fractal",25,60);
+        Fractal3D(&cam).draw(map<string, float> {{"n", fractalLevel}, {"scale", 100}});
     }   break;
     }
 }
@@ -58,6 +72,7 @@ void ofApp::drawMode1(float x, float y, float r, int n) {
 
     int delta = r * 0.35;
     ofDrawCircle(x, y, r);
+   // ofSetColor(ofColor::white);
 
     float angle1 = angle;
     float angle2 = PI / 3 + angle;
@@ -130,10 +145,54 @@ void ofApp::keyPressed(int key) {
     if (key >= '1' && key <= '6'){
         mode = key;
     }
+    if(key == OF_KEY_RIGHT){
+        if(mode == '1' && circleLevel < 5){
+            circleLevel += 1;
+        }
+        if(mode == '2' && treeLevel < 15){
+            treeLevel += 1;
+        }
+        if(mode == '3' && triLevel < 10){
+            triLevel += 1;
+        }
+        if(mode == '4' && fernLevel < 50){
+            fernLevel += 1;
+        }
+        if(mode == '5' && snow.snowlevel < 6){
+            snow.snowlevel += 1;
+        }
+        if(mode == '6' && fractalLevel < 9){
+            fractalLevel += 1;
+        }
+    }
+    if(key == OF_KEY_LEFT){
+        if(mode == '1' && circleLevel > 1){
+            circleLevel -= 1;
+        }
+        if(mode == '2' && treeLevel > 1){
+            treeLevel -= 1;
+        }
+        if(mode == '3' && triLevel > 1){
+            triLevel -= 1;
+        }
+        if(mode == '4' && fernLevel > 5){
+            fernLevel -= 1;
+        }
+        if(mode == '5' && snow.snowlevel > 1){
+            snow.snowlevel -= 1;
+        }
+        if(mode == '6' && fractalLevel > 0){
+            fractalLevel -= 1;
+        }
+    }
+    if (key == 'd'){
+        d = !d;
+    }
 }
 
 //--------------------------------------------------------------
 void ofApp::keyReleased(int key) {
+
 }
 
 //--------------------------------------------------------------

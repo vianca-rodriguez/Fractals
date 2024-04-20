@@ -14,6 +14,9 @@ class SnowFlake {
     glm::vec2 end;
 
   public:
+
+    float snowlevel = 5;
+
     SnowFlake();
     SnowFlake(glm::vec2 start, glm::vec2 end);
 
