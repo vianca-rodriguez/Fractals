@@ -16,7 +16,7 @@ Don't forget that you must also fill out an evaluation form in Moodle to conside
 ## Grading
 
 Partner 1: (802-23-7180) (Vianca Rodriguez Morales) (vianca.rodriguez5@upr.edu)
-Partner 2: (STUDENT NUMBER HERE) (STUDENT NAME HERE) (STUDENT EMAIL HERE)
+Partner 2: (802-21-8703) (Roberto P. Torres Matos) (roberto.torres46@upr.edu)
 
 Any project that doesn't compile will receive a 0.
 
