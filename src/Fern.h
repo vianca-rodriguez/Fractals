@@ -23,4 +23,5 @@ class Fern : public AbstractFractal {
     void draw() override{
         draw(this->x, this->y, this->level * 1000);
     }
+     void drawMode4(float x, float y, float n, int level);
 };

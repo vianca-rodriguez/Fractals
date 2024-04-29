@@ -19,6 +19,7 @@ class ofApp : public ofBaseApp {
     float fernLevel = 10;
     float fractalLevel = 3;
     bool d = false;
+    float newLevel = 5;
     vector<AbstractFractal*> fractals;
     bool animate = false;
     int animateTimer = 30;
@@ -43,6 +44,12 @@ class ofApp : public ofBaseApp {
     void dragEvent(ofDragInfo dragInfo);
     void gotMessage(ofMessage msg);
     void Animate();
+    
+    void drawMode1(float x, float y, float r, int n);
+    void drawMode2(float x, float y, int n, float length, float rad);
+    void drawMode3(float x, float y, float size, int n);
+    void drawMode4(float x, float y, float n, int level);
+    void drawMode5(float x, float y, float size, int n);
 
     ofEasyCam cam;
     ofTrueTypeFont text;

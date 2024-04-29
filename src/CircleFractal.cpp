@@ -5,6 +5,19 @@ void Circle::draw(float x, float y, float r, float ang, double n){
     
     int delta = r*0.35;
     ofDrawCircle(x, y, r);
+    
+    if(n == 1){
+        ofSetColor(ofColor::white);
+    }else if(n == 2){
+        ofSetColor(ofColor::yellow);
+    }else if(n == 3){
+        ofSetColor(ofColor::green);
+    }else if(n == 4){
+        ofSetColor(ofColor::red);
+    }else if(n == 5){
+        ofSetColor(ofColor::blue);
+    }
+    ofDrawCircle(x, y, r);
 
     float angle1 = ang;
     float angle2 = PI/3+ang;

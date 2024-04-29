@@ -26,4 +26,6 @@ class AbstractFractal : public Fractal {
     }
     string getName() override {return this->name;}
     double getLevel() override {return this->level;}
+
+    void drawMode5(float x, float y, float size, int n);
 };

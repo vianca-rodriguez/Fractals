@@ -1,6 +1,6 @@
 #pragma once
 
-#include "ofMain.h"
+
 #include "Fractal.h"
 
 class Circle : public AbstractFractal {
@@ -31,4 +31,5 @@ class Circle : public AbstractFractal {
     void draw() override{
         draw(this->x, this->y, this->r, this->angle, this->level);
     }
+    void drawMode1(float x, float y, float r, int n);
 };

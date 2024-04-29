@@ -29,4 +29,5 @@ class Triangle : public AbstractFractal {
     void draw() override {
         draw(this->x, this->y, this->size, this->level);
     }
+     void drawMode3(float x, float y, float size, int n);
 };

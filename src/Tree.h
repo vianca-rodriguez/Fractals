@@ -30,4 +30,6 @@ class Tree : public AbstractFractal {
     void draw() override{
         draw(this->x, this->y, this->level, this->length, this->rad);
     }
+
+    void drawMode2(float x, float y, int n, float length, float rad);
 };
