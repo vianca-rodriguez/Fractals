@@ -1,7 +1,5 @@
 #pragma once
 
-#include <cmath>
-
 #include "SnowFlake.h"
 #include "ofMain.h"
 #include "CircleFractal.h"

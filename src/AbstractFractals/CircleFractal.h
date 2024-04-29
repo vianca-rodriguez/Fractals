@@ -1,6 +1,6 @@
 #pragma once
 
-
+#include "ofMain.h"
 #include "Fractal.h"
 
 class Circle : public AbstractFractal {

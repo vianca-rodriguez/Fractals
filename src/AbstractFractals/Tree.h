@@ -1,6 +1,6 @@
 #pragma once
 
-#include "Fractal.h"
+#include "../Fractal.h"
 
 class Tree : public AbstractFractal {
     protected:

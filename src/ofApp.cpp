@@ -1,11 +1,5 @@
 #include "ofApp.h"
-#include "Fractal3D.h"
-#include "CircleFractal.h"
-#include "Tree.h"
-#include "Triangle.h"
-#include "Fern.h"
-#include "SnowFlake.h"
-#include <math.h>
+
 
 
 //--------------------------------------------------------------
@@ -59,11 +53,11 @@ void ofApp::draw() {
         // Tree
         text.drawString("Tree Fractal",25,60);
         float length = 0.31 * ofGetHeight();
-        fractals[(int)mode] = new Tree("Tree", treeLevel, ofGetWidth() / 2, ofGetHeight() - 20, length, 1.5 * PI);
+        fractals[(int)mode] = new Tree("Tree", treeLevel, ofGetWidth() / 2, ofGetHeight() - 20, length, 1.5 * PI); //Main tree
         fractals[(int)mode]->draw();
-        fractals[(int)mode] = new Tree("Tree", treeLevel, ofGetWidth() / 5.9, ofGetHeight() - 20, length/3.5, 1.5 * PI);
+        fractals[(int)mode] = new Tree("Tree", treeLevel, ofGetWidth() / 5.9, ofGetHeight() - 20, length/3.5, 1.5 * PI); //left tree
         fractals[(int)mode]->draw();
-        fractals[(int)mode] = new Tree("Tree", treeLevel, ofGetWidth() / 1.2, ofGetHeight() - 20, length/3.5, 1.5 * PI);
+        fractals[(int)mode] = new Tree("Tree", treeLevel, ofGetWidth() / 1.2, ofGetHeight() - 20, length/3.5, 1.5 * PI); //right tree
         fractals[(int)mode]->draw();
     } break;
     case '3': {
