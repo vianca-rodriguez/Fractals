@@ -5,6 +5,7 @@
 #include "Triangle.h"
 #include "Fern.h"
 #include "SnowFlake.h"
+#include <math.h>
 
 
 //--------------------------------------------------------------
@@ -50,31 +51,31 @@ void ofApp::draw() {
         text.drawString("Circle Fractal",25,60);
         float r = 0.31 * ofGetHeight();
         angle += 0.01;
-        fractals[(int)mode] = new Circle(name, circleLevel, ofGetWidth() / 2, ofGetHeight() / 2, r, angle);
+        fractals[(int)mode] = new Circle("Circle", circleLevel, ofGetWidth() / 2, ofGetHeight() / 2, r, angle);
         fractals[(int)mode]->draw();
     } break;
     case '2': {
         // Tree
         text.drawString("Tree Fractal",25,60);
         float length = 0.31 * ofGetHeight();
-        fractals[(int)mode] = new Tree(name, treeLevel, ofGetWidth() / 2, ofGetHeight() - 20, length, 1.5 * PI);
+        fractals[(int)mode] = new Tree("Tree", treeLevel, ofGetWidth() / 2, ofGetHeight() - 20, length, 1.5 * PI);
         fractals[(int)mode]->draw();
-        fractals[(int)mode] = new Tree(name, treeLevel, ofGetWidth() / 5.9, ofGetHeight() - 20, length/3.5, 1.5 * PI);
+        fractals[(int)mode] = new Tree("Tree", treeLevel, ofGetWidth() / 5.9, ofGetHeight() - 20, length/3.5, 1.5 * PI);
         fractals[(int)mode]->draw();
-        fractals[(int)mode] = new Tree(name, treeLevel, ofGetWidth() / 1.2, ofGetHeight() - 20, length/3.5, 1.5 * PI);
+        fractals[(int)mode] = new Tree("Tree", treeLevel, ofGetWidth() / 1.2, ofGetHeight() - 20, length/3.5, 1.5 * PI);
         fractals[(int)mode]->draw();
     } break;
     case '3': {
         // Sierpinski Triangle
         text.drawString("Sierpinski Triangle",25,60);
         float size = 0.88 * ofGetHeight();
-        fractals[(int)mode] = new Triangle(name, triangleLevel, (ofGetWidth() - size) / 2, ofGetHeight() / 2 - 0.4 * size, size);
+        fractals[(int)mode] = new Triangle("Triangle", triangleLevel, (ofGetWidth() - size) / 2, ofGetHeight() / 2 - 0.4 * size, size);
         fractals[(int)mode]->draw();
     } break;
     case '4': {
         // Barnsley Fern
         text.drawString("Barnsley Fern",25,60);
-        fractals[(int)mode] = new Fern(name, barnsleyLevel, 0, 0);
+        fractals[(int)mode] = new Fern("Fern", barnsleyLevel, 0, 0);
         fractals[(int)mode]->draw();
     }    break;
     case '5': {

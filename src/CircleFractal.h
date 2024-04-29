@@ -13,7 +13,7 @@ class Circle : public AbstractFractal {
 
     public:
     Circle(string name, double level, float x, float y, float r, float angle) : AbstractFractal(name, level){
-        this->name = name;
+        name = "Circle";
         this->x = x;
         this->y = y;
         this->r = r;
@@ -21,7 +21,7 @@ class Circle : public AbstractFractal {
     }
 
     Circle() : AbstractFractal(){
-        this->name = name;
+        name = "Circle";
         this->x = 0;
         this->y = 0;
         this->r = 1;

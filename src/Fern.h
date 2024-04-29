@@ -9,13 +9,13 @@ class Fern : public AbstractFractal {
     float y;
     public:
     Fern(string name, double level, float x, float y) : AbstractFractal(name, level){
-        this->name = name;
+        name = "Fern";
         this->x = x;
         this->y = y;
     }
 
     Fern() : AbstractFractal(){
-        this->name = name;
+        name = "Fern";
         this->x = 0;
         this->y = 0;
     }

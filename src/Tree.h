@@ -12,14 +12,14 @@ class Tree : public AbstractFractal {
 
     public:
     Tree(string name, double level, int x, int y, float length, double rad): AbstractFractal(name, level){
-        this->name = name;
+        name = "Tree";
         this->x = x;
         this->y = y;
         this->length = length;
         this->rad = rad;
     }
     Tree() : AbstractFractal(){
-        this->name = name;
+        name = "Tree";
         this->x= 0;
         this->y = 0;
         this->length = 1;

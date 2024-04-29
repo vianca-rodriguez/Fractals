@@ -4,7 +4,8 @@
 #include <cmath>
 
 class Fractal {
-    public: virtual void draw() = 0;
+    public: 
+    virtual void draw() = 0;
     virtual string getName() = 0;
     virtual double getLevel() = 0;
 };

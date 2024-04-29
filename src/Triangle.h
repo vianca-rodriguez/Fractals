@@ -12,13 +12,13 @@ class Triangle : public AbstractFractal {
     public:
 
     Triangle(string name, double level, int x, int y, float size) : AbstractFractal(name, level){
-        this->name = name;
+        name = "Triangle";
         this->x = x;
         this->y = y;
         this->size = size;
     }
     Triangle() : AbstractFractal() {
-        this->name = name;
+        name = "Triangle";
         this->x = 0;
         this->y = 0;
         this->size = 1;
