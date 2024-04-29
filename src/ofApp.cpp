@@ -298,41 +298,14 @@ void ofApp::drawMode3(float x, float y, float size, int n) {
     ofPoint b(x + size, y);
     ofPoint c(x + size / 2, y + ((sqrt(3) * size) / 2));
 
-    if(n == 1){
-        ofSetColor(ofColor::white);
-    }
-    else if (n == 2){
-        ofSetColor(ofColor::lightYellow);
-    }
-    else if (n == 3){
-        ofSetColor(ofColor::yellow);
-    }
-    else if (n == 4){
-        ofSetColor(ofColor::yellowGreen);
-    }
-    else if (n == 5){
-        ofSetColor(ofColor::greenYellow);
-    }
-    else if (n == 6){
-        ofSetColor(ofColor::green);
-    }
-    else if (n == 7){
-        ofSetColor(ofColor::lightGreen);
-    }
-    else if (n == 8){
-        ofSetColor(ofColor::lightSkyBlue);
-    }
-    else if (n == 9){
-        ofSetColor(ofColor::skyBlue);
-    }
-    else if (n == 10){
-        ofSetColor(ofColor::royalBlue);
-    }
-
     ofDrawTriangle(a, b, c);
 
+    ofSetColor(ofColor::turquoise);
     drawMode3(x, y, size / 2, n - 1);
+    ofSetColor(ofColor::hotPink);
     drawMode3((a.x + b.x) / 2, (a.y + b.y) / 2, size / 2, n - 1);
+    ofSetColor(ofColor::white);
+    drawMode3((c.x + a.x) / 2, (c.y + a.y) / 2, size / 2, n-1);
 }
 
 void ofApp::drawMode4(float x, float y, float n, int level) {
@@ -455,7 +428,7 @@ void ofApp::keyPressed(int key) {
         if (isAnimating) {
             switch (mode) {
                 case '1':
-                    circleLevel = minLevel;
+                    circleLevel = 1;
                     break;
                 case '2':
                     treeLevel = 1;
