@@ -17,6 +17,13 @@ class ofApp : public ofBaseApp {
     bool d = false;
     float newLevel = 5;
 
+    bool isAnimating = false;
+    int animationFrameCount = 0;
+    int animationSpeed = 15; // Number of frames between recursion level changes
+    int minLevel = 1; // Minimum recursion level
+    int maxLevel = 5; // Maximum recursion level, adjust as needed
+    bool isIncreasing = false;
+
   public:
 
     SnowFlake snow = SnowFlake();

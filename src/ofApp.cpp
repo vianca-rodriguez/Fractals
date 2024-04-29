@@ -11,6 +11,126 @@ void ofApp::setup() {
 
 //--------------------------------------------------------------
 void ofApp::update() {
+    if (isAnimating) {
+        animationFrameCount++;
+
+        if (animationFrameCount % animationSpeed == 0) {
+            switch (mode) {
+                case '1':
+                    if (isIncreasing && circleLevel < 5) {
+                        circleLevel++;
+                    }
+                    else if (!isIncreasing && circleLevel > 1) {
+                        circleLevel--;
+                    }
+                    else if (circleLevel == 5) {
+                        isIncreasing = false;
+                        circleLevel--;
+                    }
+                    else if (circleLevel == 1) {
+                        isIncreasing = true;
+                        circleLevel++;
+                    }
+                    break;
+                case '2':
+                    if (isIncreasing && treeLevel < 15) {
+                        treeLevel++;
+                    }
+                    else if (!isIncreasing && treeLevel > 1) {
+                        treeLevel--;
+                    }
+                    else if (treeLevel == 15) {
+                        isIncreasing = false;
+                        treeLevel--;
+                    }
+                    else if (treeLevel == 1) {
+                        isIncreasing = true;
+                        treeLevel++;
+                    }
+                    break;
+                case '3':
+                    if (isIncreasing && triLevel < 10) {
+                        triLevel++;
+                    }
+                    else if (!isIncreasing && triLevel > 1) {
+                        triLevel--;
+                    }
+                    else if (triLevel == 10) {
+                        isIncreasing = false;
+                        triLevel--;
+                    }
+                    else if (triLevel == 1) {
+                        isIncreasing = true;
+                        triLevel++;
+                    }
+                    break;
+                case '4':
+                    if (isIncreasing && fernLevel < 50) {
+                        fernLevel++;
+                    }
+                    else if (!isIncreasing && fernLevel > 5) {
+                        fernLevel--;
+                    }
+                    else if (fernLevel == 50) {
+                        isIncreasing = false;
+                        fernLevel--;
+                    }
+                    else if (fernLevel == 5) {
+                        isIncreasing = true;
+                        fernLevel++;
+                    }
+                    break;
+                case '5':
+                    if (isIncreasing && snow.snowlevel < 6) {
+                        snow.snowlevel++;
+                    }
+                    else if (!isIncreasing && snow.snowlevel > 1) {
+                        snow.snowlevel--;
+                    }
+                    else if (snow.snowlevel == 6) {
+                        isIncreasing = false;
+                        snow.snowlevel--;
+                    }
+                    else if (snow.snowlevel == 1) {
+                        isIncreasing = true;
+                        snow.snowlevel++;
+                    }
+                    break;
+                case '6':
+                    if (isIncreasing && fractalLevel < 9) {
+                        fractalLevel++;
+                    }
+                    else if (!isIncreasing && fractalLevel > 0) {
+                        fractalLevel--;
+                    }
+                    else if (fractalLevel == 9) {
+                        isIncreasing = false;
+                        fractalLevel--;
+                    }
+                    else if (fractalLevel == 0) {
+                        isIncreasing = true;
+                        fractalLevel++;
+                    }
+                    break;
+                case '7':
+                    if (isIncreasing && newLevel < 6) {
+                        newLevel++;
+                    }
+                    else if (!isIncreasing && newLevel > 0) {
+                        newLevel--;
+                    }
+                    else if (newLevel == 6) {
+                        isIncreasing = false;
+                        newLevel--;
+                    }
+                    else if (newLevel == 0) {
+                        isIncreasing = true;
+                        newLevel++;
+                    }
+                    break;
+            }
+        }
+    }
 }
 
 //--------------------------------------------------------------
@@ -298,7 +418,7 @@ void ofApp::keyPressed(int key) {
         if(mode == '6' && fractalLevel < 9){
             fractalLevel += 1;
         }
-        if(mode == '7' && newLevel < 4){
+        if(mode == '7' && newLevel < 6){
             newLevel += 1;
         }
     }
@@ -327,6 +447,36 @@ void ofApp::keyPressed(int key) {
     }
     if (key == 'd'){
         d = !d;
+    }
+    if (key == ' ') {
+        isAnimating = !isAnimating;
+        animationFrameCount = 0;
+
+        if (isAnimating) {
+            switch (mode) {
+                case '1':
+                    circleLevel = minLevel;
+                    break;
+                case '2':
+                    treeLevel = 1;
+                    break;
+                case '3':
+                    triLevel = 1;
+                    break;
+                case '4':
+                    fernLevel = 5;
+                    break;
+                case '5':
+                    snow.snowlevel = 1;
+                    break;
+                case '6':
+                    fractalLevel = 0;
+                    break;
+                case '7':
+                    newLevel = 0;
+                    break;
+            }
+        }
     }
 }
 
