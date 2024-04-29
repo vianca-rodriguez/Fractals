@@ -1,3 +1,4 @@
+
 #include "Fractal3d.h"
 
 
@@ -147,3 +148,4 @@ map<string, float> Fractal3D::getDefaultConfig() {
 void Fractal3D::toggleDetail() {
     extrudeAllFaces = !extrudeAllFaces;
 }
+

@@ -1,3 +1,4 @@
+
 #include "SnowFlake.h"
 
 SnowFlake::SnowFlake() {
@@ -20,9 +21,11 @@ void SnowFlake::draw() {
     draw(snowlevel, new SnowFlake(p3, p1), ofColor::white);
 }
 void SnowFlake::draw(int n, SnowFlake *flake, ofColor color) {
-    if (n < 2)
+
+    if (n < 2){
         ofSetColor(color);
         ofDrawLine(flake->getStart(), flake->getEnd());
+    }
     else {
         draw(n - 1, new SnowFlake(flake->getA(), flake->getB()), ofColor::turquoise);
         draw(n - 1, new SnowFlake(flake->getB(), flake->getC()), ofColor::skyBlue);
