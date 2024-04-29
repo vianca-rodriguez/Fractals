@@ -26,6 +26,7 @@ void ofApp::draw() {
         dataText.drawString("4. Barnsley Level: " + to_string(fernLevel),25,320);
         dataText.drawString("5. Snowflake Level: " + to_string(snow.snowlevel),25,360);
         dataText.drawString("6. 3D Fractal Level: " + to_string(fractalLevel),25,400);
+        dataText.drawString("7. New Fractal Level: " + to_string(newLevel),25,440);
     }
 
     ofNoFill();
@@ -52,7 +53,7 @@ void ofApp::draw() {
     case '4': {
         // Barnsley Fern
         text.drawString("Barnsley Fern",25,60);
-        drawMode4(0, 0, fernLevel * 1000);
+        drawMode4(0, 0, fernLevel * 1000, fernLevel);
     }    break;
     case '5': {
         // Koch SnowFlake
@@ -64,6 +65,11 @@ void ofApp::draw() {
         text.drawString("3d Fractal",25,60);
         Fractal3D(&cam).draw(map<string, float> {{"n", fractalLevel}, {"scale", 100}});
     }   break;
+    case '7': {
+        //New Fractal
+        text.drawString("New Fractal",25,60);
+        drawMode5(ofGetWidth() / 2, ofGetHeight() / 2, 500, newLevel);
+    }   break;
     }
 }
 
@@ -71,8 +77,25 @@ void ofApp::drawMode1(float x, float y, float r, int n) {
     if (n == 0) return;
 
     int delta = r * 0.35;
+
+    if(n == 1){
+        ofSetColor(ofColor::white);
+    }
+    else if (n == 2){
+        ofSetColor(ofColor::yellow);
+    }
+    else if (n == 3){
+        ofSetColor(ofColor::green);
+    }
+    else if (n == 4){
+        ofSetColor(ofColor::red);
+    }
+    else if (n == 5){
+        ofSetColor(ofColor::blue);
+    }
+
     ofDrawCircle(x, y, r);
-   // ofSetColor(ofColor::white);
+    
 
     float angle1 = angle;
     float angle2 = PI / 3 + angle;
@@ -94,6 +117,52 @@ void ofApp::drawMode2(float x, float y, int n, float length, float rad) {
     float x2 = x + length * cos(rad);
     float y2 = y + length * sin(rad);
 
+    if(n == 1){
+        ofSetColor(ofColor::white);
+    }
+    else if (n == 2){
+        ofSetColor(ofColor::lightGreen);
+    }
+    else if (n == 3){
+        ofSetColor(ofColor::green);
+    }
+    else if (n == 4){
+        ofSetColor(ofColor::yellow);
+    }
+    else if (n == 5){
+        ofSetColor(ofColor::yellowGreen);
+    }
+    else if (n == 6){
+        ofSetColor(ofColor::greenYellow);
+    }
+    else if (n == 7){
+        ofSetColor(ofColor::green);
+    }
+    else if (n == 8){
+        ofSetColor(ofColor::paleGreen);
+    }
+    else if (n == 9){
+        ofSetColor(ofColor::limeGreen);
+    }
+    else if (n == 10){
+        ofSetColor(ofColor::seaGreen);
+    }
+    else if (n == 11){
+        ofSetColor(ofColor::forestGreen);
+    }
+    else if (n == 12){
+        ofSetColor(ofColor::lawnGreen);
+    }
+    else if (n == 13){
+        ofSetColor(ofColor::darkSeaGreen);
+    }
+    else if (n == 14){
+        ofSetColor(ofColor::darkGreen);
+    }
+    else if (n == 15){
+        ofSetColor(ofColor::darkOliveGreen);
+    }
+
     ofDrawLine(x, y, x2, y2);
 
     drawMode2(x2, y2, n - 1, 0.7 * length, rad + 0.2 * PI);
@@ -109,13 +178,44 @@ void ofApp::drawMode3(float x, float y, float size, int n) {
     ofPoint b(x + size, y);
     ofPoint c(x + size / 2, y + ((sqrt(3) * size) / 2));
 
+    if(n == 1){
+        ofSetColor(ofColor::white);
+    }
+    else if (n == 2){
+        ofSetColor(ofColor::lightYellow);
+    }
+    else if (n == 3){
+        ofSetColor(ofColor::yellow);
+    }
+    else if (n == 4){
+        ofSetColor(ofColor::yellowGreen);
+    }
+    else if (n == 5){
+        ofSetColor(ofColor::greenYellow);
+    }
+    else if (n == 6){
+        ofSetColor(ofColor::green);
+    }
+    else if (n == 7){
+        ofSetColor(ofColor::lightGreen);
+    }
+    else if (n == 8){
+        ofSetColor(ofColor::lightSkyBlue);
+    }
+    else if (n == 9){
+        ofSetColor(ofColor::skyBlue);
+    }
+    else if (n == 10){
+        ofSetColor(ofColor::royalBlue);
+    }
+
     ofDrawTriangle(a, b, c);
 
     drawMode3(x, y, size / 2, n - 1);
     drawMode3((a.x + b.x) / 2, (a.y + b.y) / 2, size / 2, n - 1);
 }
 
-void ofApp::drawMode4(float x, float y, float n) {
+void ofApp::drawMode4(float x, float y, float n, int level) {
     if (n == 0) return;
 
     float r = ofRandom(1);
@@ -124,25 +224,59 @@ void ofApp::drawMode4(float x, float y, float n) {
     float py = ofMap(y, 0, 9.9983, ofGetHeight(), 0);
 
     ofFill();
-    ofSetColor(ofColor::green);
+
+    vector<ofColor> colors = {
+        ofColor::green,    
+        ofColor::red,    
+        ofColor::blue,    
+        ofColor::yellow,  
+        ofColor::violet, 
+    };
+    int colorIndex = level % colors.size();
+    ofSetColor(colors[colorIndex]);
+
     ofDrawCircle(px, py, 0.6);
     ofSetColor(ofColor::white);
 
     if (r < 0.01)
-        drawMode4(0, 0.16 * y, n - 1);
+        drawMode4(0, 0.16 * y, n - 1, level + 1);
 
     else if (r < 0.86)
-        drawMode4(0.85 * x + 0.04 * y, -0.04 * x + 0.85 * y + 1.6, n - 1);
+        drawMode4(0.85 * x + 0.04 * y, -0.04 * x + 0.85 * y + 1.6, n - 1, level + 1);
 
     else if (r < 0.93)
-        drawMode4(0.2 * x - 0.26 * y, 0.23 * x + 0.22 * y + 1.6, n - 1);
+        drawMode4(0.2 * x - 0.26 * y, 0.23 * x + 0.22 * y + 1.6, n - 1, level + 1);
 
     else
-        drawMode4(-0.15 * x + 0.28 * y, 0.26 * x + 0.24 * y + 0.44, n - 1);
+        drawMode4(-0.15 * x + 0.28 * y, 0.26 * x + 0.24 * y + 0.44, n - 1, level + 1);
+}
+
+void ofApp::drawMode5(float x, float y, float size, int n) {
+    if (n == 0) {
+        return;
+    }
+
+    if(n == 1){
+        ofSetColor(ofColor::white);
+    }
+    else if (n == 2){
+        ofSetColor(ofColor::hotPink);
+    }
+    else if (n == 3){
+        ofSetColor(ofColor::turquoise);
+    }
+    else if (n == 4){
+        ofSetColor(ofColor::violet);
+    }
+
+    ofDrawBox(size);
+
+    drawMode5(x, y, size / 2, n - 1);
+    drawMode5(x, y, size *5, n - 1);
 }
 //--------------------------------------------------------------
 void ofApp::keyPressed(int key) {
-    if (key >= '1' && key <= '6'){
+    if (key >= '1' && key <= '7'){
         mode = key;
     }
     if(key == OF_KEY_RIGHT){
@@ -164,6 +298,9 @@ void ofApp::keyPressed(int key) {
         if(mode == '6' && fractalLevel < 9){
             fractalLevel += 1;
         }
+        if(mode == '7' && newLevel < 4){
+            newLevel += 1;
+        }
     }
     if(key == OF_KEY_LEFT){
         if(mode == '1' && circleLevel > 1){
@@ -183,6 +320,9 @@ void ofApp::keyPressed(int key) {
         }
         if(mode == '6' && fractalLevel > 0){
             fractalLevel -= 1;
+        }
+        if(mode == '7' && newLevel > 0){
+            newLevel -= 1;
         }
     }
     if (key == 'd'){

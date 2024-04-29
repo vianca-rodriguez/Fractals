@@ -26,7 +26,7 @@ class SnowFlake {
     void setEnd(glm::vec2 end) { this->end = end; }
 
     void draw();
-    void draw(int n, SnowFlake *flake);
+    void draw(int n, SnowFlake *flake, ofColor color);
 
     glm::vec2 getA();
     glm::vec2 getB();
