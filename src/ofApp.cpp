@@ -162,8 +162,11 @@ void ofApp::draw() {
     case '2': {
         // Tree
         text.drawString("Tree Fractal",25,60);
-        float length = 0.31 * ofGetHeight();
-        drawMode2(ofGetWidth() / 2, ofGetHeight() - 20, treeLevel, length, 1.5 * PI);
+        float length1 = 0.31 * ofGetHeight();
+        float length2 = 0.10 * ofGetHeight();
+        drawMode2(ofGetWidth() / 2, ofGetHeight() - 20, treeLevel, length1, 1.5 * PI);
+        drawMode2(ofGetWidth() / 8, ofGetHeight() - 40, treeLevel, length2, 1.5 * PI);
+        drawMode2(ofGetWidth() - (ofGetWidth()/8), ofGetHeight() - 40, treeLevel, length2, 1.5 * PI);
     } break;
     case '3': {
         // Sierpinski Triangle
@@ -288,6 +291,11 @@ void ofApp::drawMode2(float x, float y, int n, float length, float rad) {
 
     drawMode2(x2, y2, n - 1, 0.7 * length, rad + 0.2 * PI);
     drawMode2(x2, y2, n - 1, 0.7 * length, rad - 0.2 * PI);
+
+    // ofDrawLine(x, y, x2, y2);
+
+    // drawMode2(x2, y2, n - 1, 0.7 * length, rad + 0.2 * PI);
+    // drawMode2(x2, y2, n - 1, 0.7 * length, rad - 0.2 * PI);
 }
 
 void ofApp::drawMode3(float x, float y, float size, int n) {
