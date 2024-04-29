@@ -19,9 +19,7 @@ class ofApp : public ofBaseApp {
 
     bool isAnimating = false;
     int animationFrameCount = 0;
-    int animationSpeed = 15; // Number of frames between recursion level changes
-    int minLevel = 1; // Minimum recursion level
-    int maxLevel = 5; // Maximum recursion level, adjust as needed
+    int animationSpeed = 15;
     bool isIncreasing = false;
 
   public:
